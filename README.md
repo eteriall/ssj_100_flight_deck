@@ -1,16 +1,17 @@
 # SSJ-100 Flight Deck
 
-Software and virtual models for building a mobile flight simulation rig based on the SSJ-100 aircraft. The project was developed during the Big Challenges intensive program at the Sirius Educational Center.
+A mobile cockpit prototype based on the Sukhoi Superjet 100, built during the Big Challenges program at the Sirius Educational Center. It has a flight stick, rudder pedals, a throttle console, and a monitor for the flight instruments. This repository contains the instrument panels, Arduino firmware, and an FBX model of the exhibition stand.
 
-![Flight stick, rudder pedals, and throttle console under the monitors](docs/previews/hardware/flight-controls.jpg)
+<p>
+  <img src="docs/previews/hardware/flight-controls.jpg" alt="Flight stick, rudder pedals, and throttle console under the monitors" width="48%">
+  <img src="docs/previews/hardware/assembled-simulator.jpg" alt="Assembled simulator with its controls and instrument display" width="48%">
+</p>
 
-## The assembled simulator
+## Hardware and controls
 
-![Assembled simulator with a flight stick, rudder pedals, throttle console, and instrument display](docs/previews/hardware/assembled-simulator.jpg)
+The flight stick sits on the left, the rudder pedals in the center, and the throttle console on the right. The console has switches for the navigation, beacon, strobe, landing, and taxi lights.
 
-The assembled prototype places the flight stick on the left, the rudder pedals in the center, and the throttle console on the right. The monitor shows the virtual flight instruments.
-
-## Throttle console
+### Throttle console
 
 <table>
   <tr>
@@ -18,20 +19,26 @@ The assembled prototype places the flight stick on the left, the rudder pedals i
     <td align="center"><img src="docs/previews/hardware/throttle-console-prototype.jpg" alt="Built throttle console with orange levers and lighting switches" height="245"></td>
   </tr>
   <tr>
-    <td><strong>3D model.</strong></td>
-    <td><strong>Built prototype.</strong> The physical console includes the levers and labeled switches for aircraft lighting.</td>
+    <td>3D model</td>
+    <td>Built prototype</td>
   </tr>
 </table>
 
-## Repository layout
+## Simulator software
 
-| Directory | Contents |
+- **Instrument panels.** The panel projects in `simulator/` include airspeed, altitude, and artificial horizon displays.
+- **Arduino firmware.** The sketch reads the position of the rudder, reverse thrust, air brake, and flap controls, along with the landing gear, brake, and lighting switches. It sends those readings over serial at 115200 baud.
+- **X-Plane camera control.** The Windows script in `tools/CameraScript.py` listens for joystick input on UDP port 5005 and moves the mouse to pan the camera.
+
+## Software requirements
+
+| Task | Software |
 | --- | --- |
-| [`simulator/`](simulator/) | Panel package, instrument projects, configuration, and image assets |
-| [`firmware/ard_sketch/`](firmware/ard_sketch/) | Arduino sketch for the physical controls |
-| [`hardware/`](hardware/) | Exhibition stand 3D model |
-| [`tools/`](tools/) | Windows camera-control script and legacy backup cleanup script |
-| [`docs/previews/`](docs/previews/) | Simulator screenshots and hardware photos |
-| [`archive/`](archive/) | Original project ZIP snapshot |
+| Open the instrument panels | SimInTech on Windows. The original SimInTech version is unknown. |
+| Build or upload the controller firmware | Arduino IDE with the board selected for the physical controller. The sketch uses analog pin A6. |
+| Use the camera-control script | X-Plane and Python on Windows, with PyAutoGUI, pywin32, and pyserial. The script also imports `sock`, which is missing from this repository. |
+| View or edit the stand model | An application that imports FBX files, such as Blender. |
 
-Open [`SSJ-100 Flight Deck.pak`](simulator/SSJ-100%20Flight%20Deck.pak) from the `simulator/` directory. The package loads its panel files by relative path, so keep the panel files and `images/` together.
+## Opening the flight deck package
+
+Open [`SSJ-100 Flight Deck.pak`](simulator/SSJ-100%20Flight%20Deck.pak) in SimInTech. The package loads four `.prt` files by relative path, so keep the package, panels, and `images/` together under `simulator/`. See the [SimInTech package documentation](https://help.simintech.ru/26_paket_proektov/DIR_sinxronizaciya_proektov_v_pakete_proektov.html) for details on the file format.
