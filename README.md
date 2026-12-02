@@ -3,8 +3,11 @@
 A mobile cockpit prototype based on the Sukhoi Superjet 100, built during the Big Challenges program at the Sirius Educational Center. It has a flight stick, rudder pedals, a throttle console, and a monitor for the flight instruments. This repository contains the instrument panels, Arduino firmware, and an FBX model of the exhibition stand.
 
 <p>
-  <img src="docs/previews/hardware/flight-controls.jpg" alt="Flight stick, rudder pedals, and throttle console under the monitors" width="48%">
-  <img src="docs/previews/hardware/assembled-simulator.jpg" alt="Assembled simulator with its controls and instrument display" width="48%">
+  <img src="docs/previews/hardware/flight-controls.jpg" alt="Flight stick, rudder pedals, and throttle console under the monitors" width="100%">
+</p>
+
+<p>
+  <img src="docs/previews/hardware/assembled-simulator.jpg" alt="Assembled simulator with its controls and instrument display" width="100%">
 </p>
 
 ## Hardware and controls
