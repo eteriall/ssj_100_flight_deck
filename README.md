@@ -2,7 +2,7 @@
 
 ![](https://github.com/eteriall/SSJ-100-Flight-deck/raw/master/previews/4.png)
 
-__Проект разработан в рамках интенсивной образовательной программы "Большие Вызовы" в ОЦ Сириус.__
+__Developed during the Big Challenges intensive program at the Sirius Educational Center.__
 
- Программное обеспечение и виртуальные модели для сборки мобильного пилотажного стенда на базе самолёта SSJ-100.
+Software and virtual models for building a mobile flight simulation rig based on the SSJ-100 aircraft.
 
